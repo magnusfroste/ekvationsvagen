@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ekvationsvågen – lös ekvationer steg för steg</title>
+  <meta name="description" content="Lös ekvationer med en våg i balans: gör samma sak på båda sidor, steg för steg. Teckna ekvationer från vardagen och lös dem med x på båda sidor. Matematik åk 7–9.">
+  <meta name="skolappar:version" content="1.1.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#3d3f8a">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <section class="screen" id="home">
+      <h1>Ekvationsvågen</h1>
+      <p class="lead">En ekvation är en våg i balans. Gör samma sak på båda sidor – då hittar du <i>x</i>.</p>
+      <div class="stations">
+        <button class="station" data-go="vag" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8v26M12 34h16" stroke="#1e2034" stroke-width="2.5"/><path d="M5 10h30" stroke="#1e2034" stroke-width="3" stroke-linecap="round"/><rect x="5" y="17" width="9" height="9" rx="2" fill="#3d3f8a"/><rect x="27" y="20" width="6" height="6" rx="1" fill="#f0b66d"/><rect x="27" y="13" width="6" height="6" rx="1" fill="#f0b66d"/><path d="M3 27h13M24 27h13" stroke="#1e2034" stroke-width="2"/></svg><b>Vågen</b><small>ta bort samma sak från båda skålarna</small><i id="star-vag"></i></button>
+        <button class="station" data-go="steg" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 9h20M6 20h14M6 31h8" stroke="#1e2034" stroke-width="3" stroke-linecap="round"/><path d="M30 6v28m-4-4 4 4 4-4" stroke="#d0662f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><b>Steg för steg</b><small>välj nästa steg tills <i>x</i> står ensamt</small><i id="star-steg"></i></button>
+        <button class="station" data-go="teckna" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="14" width="10" height="12" rx="2" fill="#fff" stroke="#3d3f8a" stroke-width="2" stroke-dasharray="3 2"/><rect x="18" y="14" width="10" height="12" rx="2" fill="#f0b66d"/><text x="23" y="24" font-size="9" text-anchor="middle" font-weight="700" fill="#1e2034">3</text><path d="M31 18h6M31 22h6" stroke="#1e2034" stroke-width="2"/></svg><b>Teckna ekvationen</b><small>från vardagsproblem till ekvation</small><i id="star-teckna"></i></button>
+        <button class="station" data-go="ikapp" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35h31M5 35V5" stroke="#1e2034" stroke-width="2"/><path d="M5 28L35 8" stroke="#3d3f8a" stroke-width="3"/><path d="M5 18L35 13" stroke="#d0662f" stroke-width="3" stroke-dasharray="4 2.5"/><circle cx="25" cy="15" r="3.5" fill="#1e2034"/></svg><b>Vem hinner ikapp?</b><small><i>x</i> på båda sidor, med graf</small><i id="star-ikapp"></i></button>
+        <button class="station" data-go="felet" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="4" width="30" height="32" rx="4" fill="#fff" stroke="#1e2034" stroke-width="2"/><path d="M10 12h20M10 20h14M10 28h18" stroke="#1e2034" stroke-width="2"/><circle cx="24" cy="20" r="7" fill="none" stroke="#d0662f" stroke-width="2.5"/><path d="M29 25l6 6" stroke="#d0662f" stroke-width="3" stroke-linecap="round"/></svg><b>Hitta felet</b><small>granska en lösning rad för rad</small><i id="star-felet"></i></button>
+        <button class="station" data-go="quiz" type="button"><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="4" width="26" height="32" rx="4" fill="#fff" stroke="#1e2034" stroke-width="2"/><path d="M12 14l3 3 5-6M12 26l3 3 5-6" stroke="#1f8a6f" stroke-width="2.5" fill="none"/><path d="M23 15h6M23 27h6" stroke="#1e2034" stroke-width="2"/></svg><b>Quiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i></button>
+      </div>
+      <div class="row"><button class="secondary" type="button" data-go="info">För läraren</button></div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</p>
+    </section>
+
+    <!-- Station 1: the balance scale -->
+    <section class="screen" id="vag" hidden>
+      <h2>Vågen <span class="count" id="vag-count"></span></h2>
+      <div class="play" id="vag-play">
+        <div class="stage"><svg id="vag-svg" viewBox="0 6 240 154" role="img" aria-label="En balansvåg med x-paket och vikter på 1 i två skålar. Dra eller tryck på en sak för att ta bort den."></svg></div>
+        <div class="side">
+          <p class="task" id="vag-q"></p>
+          <div class="pred" id="vag-pred" hidden><p class="task"><b>Gissa först.</b> Om du tar bort en vikt på 1 bara från <b>vänster</b> skål – vad händer med vågen?</p><div class="choices" id="vag-pchoices"></div></div>
+          <div class="pans">
+            <div class="pc"><span>Vänster skål</span><div class="two"><button class="tool" type="button" data-side="L" data-kind="x" aria-label="Ta bort ett x från vänster skål">− <i>x</i></button><button class="tool" type="button" data-side="L" data-kind="1" aria-label="Ta bort en vikt på 1 från vänster skål">− 1</button></div></div>
+            <div class="pc"><span>Höger skål</span><div class="two"><button class="tool" type="button" data-side="R" data-kind="x" aria-label="Ta bort ett x från höger skål">− <i>x</i></button><button class="tool" type="button" data-side="R" data-kind="1" aria-label="Ta bort en vikt på 1 från höger skål">− 1</button></div></div>
+          </div>
+          <p class="eqbig" id="vag-eq" aria-live="polite"></p>
+          <p class="state" id="vag-state" aria-live="polite"></p>
+          <div class="row" id="vag-div"></div>
+          <div class="row"><button class="secondary" id="vag-undo" type="button" hidden>Ångra</button></div>
+          <p class="feedback" id="vag-fb" aria-live="assertive"></p>
+          <button class="primary next" id="vag-next" type="button" hidden>Nästa våg</button>
+          <div class="ladder" id="vag-lad" aria-label="Dina steg"></div>
+        </div>
+      </div>
+      <div class="end" id="vag-end"></div>
+    </section>
+
+    <!-- Station 2: step by step -->
+    <section class="screen" id="steg" hidden>
+      <h2>Steg för steg <span class="count" id="steg-count"></span></h2>
+      <div class="play" id="steg-play">
+        <div class="stage paper"><div class="ladder big" id="steg-lad" aria-live="polite"></div></div>
+        <div class="side">
+          <p class="task" id="steg-q">Vilket steg tar dig närmare <i>x</i>? Det du gör, gör du på båda sidor.</p>
+          <div class="ops" id="steg-ops"></div>
+          <div class="row"><button class="secondary" id="steg-hint" type="button" hidden>Ledtråd</button></div>
+          <p class="feedback" id="steg-fb" aria-live="assertive"></p>
+          <button class="primary next" id="steg-next" type="button" hidden>Nästa ekvation</button>
+        </div>
+      </div>
+      <div class="end" id="steg-end"></div>
+    </section>
+
+    <!-- Station 3: from a problem to an equation -->
+    <section class="screen" id="teckna" hidden>
+      <h2>Teckna ekvationen <span class="count" id="teckna-count"></span></h2>
+      <div class="play" id="teckna-play">
+        <div class="stage paper">
+          <p class="prob" id="tk-text"></p>
+          <p class="mean" id="tk-mean"></p>
+          <div class="tpl" id="tk-tpl"></div>
+          <div class="tiles" id="tk-tiles"></div>
+        </div>
+        <div class="side">
+          <p class="task" id="tk-q"></p>
+          <div class="row"><button class="primary" id="tk-check" type="button">Kontrollera</button></div>
+          <div class="choices" id="tk-choices"></div>
+          <p class="feedback" id="tk-fb" aria-live="assertive"></p>
+          <div class="ladder" id="tk-lad"></div>
+          <button class="primary next" id="tk-next" type="button" hidden>Nästa problem</button>
+        </div>
+      </div>
+      <div class="end" id="teckna-end"></div>
+    </section>
+
+    <!-- Station 4: who catches up? -->
+    <section class="screen" id="ikapp" hidden>
+      <h2>Vem hinner ikapp? <span class="count" id="ikapp-count"></span></h2>
+      <div class="play" id="ikapp-play">
+        <div class="stage"><svg id="ik-svg" viewBox="0 0 320 200" role="img" aria-label="Ett diagram med två linjer"></svg>
+          <div class="slidebox">
+            <button class="tool sm" id="ik-minus" type="button" aria-label="Ett mindre x">−</button>
+            <input type="range" id="ik-range" min="0" max="10" step="1" value="0" aria-label="Välj x">
+            <button class="tool sm" id="ik-plus" type="button" aria-label="Ett större x">+</button>
+          </div>
+        </div>
+        <div class="side">
+          <p class="task" id="ik-text"></p>
+          <p class="question" id="ik-q"></p>
+          <div class="pred" id="ik-pred" hidden><p class="task"><b>Gissa först</b>, utan att räkna exakt: vem börjar högst, och vem ändras snabbast? Ungefär när är de lika?</p><div class="choices" id="ik-pchoices"></div></div>
+          <div class="readout" id="ik-read" aria-live="polite"></div>
+          <div class="row"><button class="primary" id="ik-check" type="button">Här är de lika!</button></div>
+          <div class="choices" id="ik-choices"></div>
+          <p class="feedback" id="ik-fb" aria-live="assertive"></p>
+          <div class="ladder" id="ik-lad"></div>
+          <button class="primary next" id="ik-next" type="button" hidden>Nästa uppgift</button>
+        </div>
+      </div>
+      <div class="end" id="ikapp-end"></div>
+    </section>
+
+    <!-- Station 5: find the mistake -->
+    <section class="screen" id="felet" hidden>
+      <h2>Hitta felet <span class="count" id="felet-count"></span></h2>
+      <div class="play" id="felet-play">
+        <div class="stage paper"><div class="lines" id="fe-lines"></div>
+          <button class="secondary allok" id="fe-ok" type="button">✔ Allt stämmer</button></div>
+        <div class="side">
+          <p class="task" id="fe-q">En elev har löst ekvationen. Högst en rad är fel. Tryck på raden där felet görs – eller på "Allt stämmer".</p>
+          <p class="feedback" id="fe-fb" aria-live="assertive"></p>
+          <button class="primary next" id="fe-next" type="button" hidden>Nästa lösning</button>
+        </div>
+      </div>
+      <div class="end" id="felet-end"></div>
+    </section>
+
+    <!-- The quiz: core.js fills it from BANK in app.js -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Quiz <span class="count" id="q-count"></span></h2>
+      <div class="side wide quizbox">
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="primary next" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Vad appen tränar (Lgr22, matematik åk 7–9)</h3>
+        <ul class="lgr">
+          <li><b>MA.7-9.2.1</b> Matematiska likheter samt hur likhetstecknet används för att teckna ekvationer och funktioner. <em>Likhetstecknet som en våg i balans (Vågen), att teckna ekvationer från text och graf (Teckna ekvationen, Vem hinner ikapp?).</em></li>
+          <li><b>MA.7-9.2.2</b> Variablers användning i algebraiska uttryck, formler, ekvationer och funktioner. <em>Vad x står för i ett problem, och att 3x betyder 3 · x (Teckna ekvationen, Steg för steg).</em></li>
+          <li><b>MA.7-9.2.3</b> Metoder för att lösa linjära ekvationer och enkla andragradsekvationer. <em>Linjära ekvationer: samma operation på båda sidor, x på båda sidor, kontroll genom insättning (Vågen, Steg för steg, Hitta felet). Andragradsekvationer ingår inte.</em></li>
+          <li><b>MA.7-9.6.3</b> Enkla matematiska modeller och hur de kan användas i olika situationer. <em>Abonnemang, sparande, löpning och ljus som brinner – när är två uttryck lika? (Vem hinner ikapp?, Teckna ekvationen).</em></li>
+        </ul>
+        <h3>I en lektion</h3>
+        <ol>
+          <li>Börja tillsammans i Vågen på tavlan: vad händer om man bara tar bort från ena skålen?</li>
+          <li>Eleverna arbetar två och två med Steg för steg och Teckna ekvationen – en omgång tar 5–8 minuter.</li>
+          <li>Avsluta med Hitta felet eller Vem hinner ikapp? och prata om hur man kontrollerar ett svar.</li>
+        </ol>
+        <h3>Så lär appen ut</h3>
+        <p>Eleven gissar först och provar sedan (Vågen, Vem hinner ikapp?). Steg för steg börjar med ett löst exempel och har en ledtråd. En uppgift som blev fel kommer tillbaka i slutet av omgången. Varje station slutar med "Det här kan du nu" och en fråga att prata om i klassen.</p>
+        <p class="fine">Uppgifterna slumpas varje omgång. Efter ett fel kommer en förklaring som pekar på felet. Stjärnor ges för rätt utan omtag och sparas bara på enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
