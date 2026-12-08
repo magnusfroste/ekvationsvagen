@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ekvationsvågen">
+  <rect width="64" height="64" rx="14" fill="#2F6F5E"/>
+  <path d="M12 24h40" stroke="#FBF3EA" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="32" cy="24" r="4" fill="#D9A21B"/>
+  <path d="M12 27v6M52 27v6" stroke="#FBF3EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M6 33h12a6 6 0 0 1-12 0z" fill="#FBF3EA"/>
+  <path d="M46 33h12a6 6 0 0 1-12 0z" fill="#FBF3EA"/>
+  <path d="M32 27v22M24 49h16" stroke="#FBF3EA" stroke-width="4" stroke-linecap="round"/>
+</svg>

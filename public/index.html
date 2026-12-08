@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ekvationsvågen – lös ekvationer med balans, åk 7–9</title>
+<meta name="description" content="Ekvationsvågen: håll balansen och gör x ensamt. Ekvationer med ett och två steg, x på båda sidor och enkla andragradsekvationer. Matematik åk 7–9.">
+<meta name="theme-color" content="#FBF3EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://ekvationsvagen.shipholm.dev/">
+<meta property="og:title" content="Ekvationsvågen – lös ekvationer med balans, åk 7–9">
+<meta property="og:description" content="Håll balansen och gör x ensamt. Linjära ekvationer och enkla andragradsekvationer, Matematik åk 7–9.">
+<meta property="og:image" content="https://ekvationsvagen.shipholm.dev/kort.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+
+<section id="startskarm">
+  <div class="kort-start">
+    <div id="startkotte" class="kotte"></div>
+    <h1>Ekvationsvågen</h1>
+    <p class="ingress">Vikten väger lika på båda sidor. Gör <b>x</b> ensam genom att göra samma sak på båda sidor – balansen får aldrig tippa.</p>
+    <ul class="sa-har">
+      <li><b>3 nivåer</b> · 15 uppgifter</li>
+      <li>Ett steg, två steg, x på båda sidor</li>
+      <li>Ingen tid, inget som tar slut</li>
+    </ul>
+    <button id="spela" type="button" class="spela">Spela</button>
+    <p class="larare">Matematik åk 7–9 · Lgr22: metoder för att lösa linjära ekvationer och enkla andragradsekvationer. Appen tränar att utföra samma räkneoperation på båda sidor om likhetstecknet och att välja den operation som isolerar x.</p>
+  </div>
+</section>
+
+<div id="hud" hidden>
+  <button id="nivaKnapp" type="button" class="hud-knapp">Ett steg</button>
+  <div id="prickar" class="prickar" aria-hidden="true"></div>
+  <div class="stjarn"><span aria-hidden="true">★</span><span id="stjarnText">0</span></div>
+  <button id="ljud" type="button" class="hud-knapp ljud" aria-pressed="true" aria-label="Stäng av ljudet">🔊</button>
+</div>
+
+<main id="spel" hidden>
+  <p id="fragText" class="frag">Gör x ensamt.</p>
+  <div id="scen"><canvas id="duk"></canvas></div>
+  <div id="svarText" class="svar" aria-live="polite"></div>
+  <div id="kort" class="kort"></div>
+  <div id="kotte" class="kotte liten"></div>
+</main>
+
+<div id="ruta" hidden>
+  <div id="rutaKotte" class="kotte"></div>
+  <p id="rutaText"></p>
+  <p id="rutaSiffra" class="siffra"></p>
+  <button id="rutaKnapp" type="button" class="spela">▶</button>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
