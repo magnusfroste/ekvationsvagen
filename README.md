@@ -1,11 +1,38 @@
 # Ekvationsvågen
 
-Ekvationer för åk 7–9: likhetstecknet som en våg i balans, att lösa linjära ekvationer steg för steg,
-att teckna ekvationer från vardagsproblem och ekvationer med x på båda sidor. Ren HTML, CSS och
-JavaScript utan byggsteg och utan paket. Byggd på Skolappars startmall "stationer" (`core.js` är
-motorn, innehållet ligger i `app.js`).
+Lös ekvationer med en våg i balans: gör samma sak på båda sidor, steg för steg. Teckna ekvationer från vardagen och lös ekvationer med x på båda sidor.
+
+![Ekvationsvågen](https://www.skolappar.org/images/5a08d70a2c16ef7ea1984d2655c4ecc6.png)
+
+**Spela:** https://ekvationsvagen.skolappar.org · **På Skolappar:** [skolappar.org/app/ekvationsvagen](https://www.skolappar.org/app/ekvationsvagen) · öppen källkod (MIT)
+
+## Om appen
+
+Ekvationsvågen tränar ekvationer i matematik för åk 7–9, med likhetstecknet som en våg i balans. Eleven löser ekvationer steg för steg, väljer rätt operation och ser lösningen växa rad för rad, med förklaringar efter varje fel. I vardagsproblem om abonnemang, sparande och gymkort tecknar eleven själv ekvationen och löser den. Hen löser också ekvationer med x på båda sidor och ser i en graf var två linjer möts. Till sist granskar eleven en lösning, hittar felet och kontrollerar svaret genom att sätta in det.
+
+## Läroplanen
+
+Ekvationsvågen följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Algebra:** Matematiska likheter samt hur likhetstecknet används för att teckna ekvationer och funktioner. (MA.7-9.2.1)
+- **Matematik, åk 7–9 – Algebra:** Variablers användning i algebraiska uttryck, formler, ekvationer och funktioner. (MA.7-9.2.2)
+- **Matematik, åk 7–9 – Algebra:** Metoder för att lösa linjära ekvationer och enkla andragradsekvationer. (MA.7-9.2.3)
+- **Matematik, åk 7–9 – Problemlösning:** Enkla matematiska modeller och hur de kan användas i olika situationer. (MA.7-9.6.3)
+
+## Om Skolappar
+
+Ekvationsvågen är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Ekvationsvågen körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Stationerna
+
 1. **Vågen** – x-paket och vikter på 1 i två skålar. Ta bort samma sak från båda skålarna (knappar,
    eller dra bort saker från vågen); tar man bara från en skål tippar vågen. Till sist delas båda
    sidor i lika många delar. Stegen skrivs som en algebraisk lösning bredvid.
@@ -23,6 +50,7 @@ motorn, innehållet ligger i `app.js`).
 Uppgifterna slumpas (stationerna 1, 2, 4 och 5 genereras). Stjärnor ges för rätt utan omtag.
 
 ## Hur appen lär ut (version 1.1)
+
 - **Gissa först, prova sedan.** Första vågen börjar med en förutsägelse: vad händer om man tar en vikt
   bara från vänster skål? Sedan provar eleven och ser vågen tippa. I "Vem hinner ikapp?" gissar eleven
   ungefär när de är lika (bara startpunkterna syns) innan linjerna visas och reglaget går att dra.
@@ -36,15 +64,18 @@ Uppgifterna slumpas (stationerna 1, 2, 4 och 5 genereras). Stjärnor ges för r�
 - **Avslut.** Varje station slutar med "Det här kan du nu" (kopplat till Lgr22-punkten) och en fråga
   att prata om i klassen.
 
-## Lgr22 (matematik, åk 7–9)
-- **MA.7-9.2.1** Matematiska likheter samt hur likhetstecknet används för att teckna ekvationer och funktioner.
-- **MA.7-9.2.2** Variablers användning i algebraiska uttryck, formler, ekvationer och funktioner.
-- **MA.7-9.2.3** Metoder för att lösa linjära ekvationer och enkla andragradsekvationer (här: linjära).
-- **MA.7-9.6.3** Enkla matematiska modeller och hur de kan användas i olika situationer.
-
-Samma lista finns i `curriculum.json` och på skärmen "För läraren".
-
 ## Speldata
+
 `window.skolappar?.event(...)`: `round_start` och `level` (stationens nummer 1–6) när en omgång
 börjar, `hint` vid ett fel, `round_done` med procent, `sound_off`. Inget annat lämnar enheten;
 stjärnor sparas i `localStorage`. Ingen talsyntes; ljuden görs med Web Audio.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
